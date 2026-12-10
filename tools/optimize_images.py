@@ -26,31 +26,33 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "images" / "source"
 OUT = ROOT / "images"
 
-# name: (large width, large height, small width)
+# name: (large width, large height, [extra smaller widths])
 SPECS = {
-    "hero":               (1400, 1050, 800),
-    "about":              (1400, 1050, 800),
-    "service-flooring":   (1920, 1080, 960),
-    "service-painting":   (1920, 1080, 960),
-    "service-foundation": (1920, 1080, 960),
-    "service-bathroom":   (1920, 1080, 960),
-    "service-tile":       (1920, 1080, 960),
-    "service-roofing":    (1920, 1080, 960),
-    "service-drywall":    (1920, 1080, 960),
-    "cta-helmet":         (1400, 1050, 800),
-    "team":               (1200, 1600, 600),
+    "hero":               (1400, 1050, [600, 800]),
+    "about":              (1400, 1050, [600, 800]),
+    "service-flooring":   (1920, 1080, [640, 960, 1280]),
+    "service-painting":   (1920, 1080, [640, 960, 1280]),
+    "service-bathroom":   (1920, 1080, [640, 960, 1280]),
+    "service-tile":       (1920, 1080, [640, 960, 1280]),
+    "service-roofing":    (1920, 1080, [640, 960, 1280]),
+    "service-drywall":    (1920, 1080, [640, 960, 1280]),
+    "cta-helmet":         (1400, 1050, [600, 800]),
+    "team":               (1200, 1600, [600]),
 }
 QUALITY = 78
 
 
 def save_variants(img: Image.Image, name: str) -> None:
-    w, h, small_w = SPECS[name]
+    w, h, widths = SPECS[name]
     img = ImageOps.exif_transpose(img).convert("RGB")
     big = ImageOps.fit(img, (w, h), Image.LANCZOS, centering=(0.5, 0.45))
     big.save(OUT / f"{name}.webp", "WEBP", quality=QUALITY, method=6)
-    small = big.resize((small_w, round(h * small_w / w)), Image.LANCZOS)
-    small.save(OUT / f"{name}-{small_w}.webp", "WEBP", quality=QUALITY, method=6)
-    print(f"  ✓ {name}.webp  +  {name}-{small_w}.webp")
+    made = [f"{name}.webp"]
+    for sw in widths:
+        small = big.resize((sw, round(h * sw / w)), Image.LANCZOS)
+        small.save(OUT / f"{name}-{sw}.webp", "WEBP", quality=QUALITY, method=6)
+        made.append(f"{name}-{sw}.webp")
+    print("  ✓ " + "  ".join(made))
 
 
 def main() -> None:

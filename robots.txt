@@ -15,9 +15,11 @@ User-agent: Claude-SearchBot
 Allow: /
 User-agent: PerplexityBot
 Allow: /
+User-agent: Perplexity-User
+Allow: /
 User-agent: Google-Extended
 Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://rrjeti.github.io/gk-construction/sitemap.xml

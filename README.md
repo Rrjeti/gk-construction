@@ -17,12 +17,13 @@ assets/brand/           ← logos, favicons, social share image (og-image.jpg)
 images/                 ← website photos (placeholders until you add the AI images)
 images/source/          ← drop your Gemini downloads here
 tools/optimize_images.py← converts your Gemini images to optimized .webp
+tools/set_domain.py     ← switches every URL to the real domain + writes CNAME
 IMAGE-PROMPTS.md        ← copy-paste prompts for Gemini
 robots.txt, sitemap.xml, llms.txt, site.webmanifest
 ```
 
 ## 1. Add the AI images
-1. Open `IMAGE-PROMPTS.md` and generate the 11 images in Gemini.
+1. Open `IMAGE-PROMPTS.md` and generate the 10 images in Gemini.
 2. Save them in `images/source/` named exactly `hero.png`, `about.png`, `service-flooring.png`, and so on.
 3. Run:
    ```
@@ -45,21 +46,88 @@ git remote add origin https://github.com/YOUR-USERNAME/gk-construction.git
 git push -u origin main
 ```
 
-## 3. Set the real website address (important for SEO)
-Search all files for `https://YOUR-DOMAIN.com` and replace it with the live address, e.g.
-`https://gkconstruction.com` or `https://your-username.github.io/gk-construction`.
-Files: `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt`.
+## 3. Domain, business email and the estimate form
 
-**Custom domain:** add a file named `CNAME` containing just the domain (e.g. `www.gkconstruction.com`), set the domain in *Settings → Pages*, and point the domain's DNS to GitHub Pages.
+The site stays free on GitHub Pages. The only running cost is the domain.
 
-## 4. Make the form send emails (2 minutes, free)
-GitHub Pages can't send email by itself. Until you connect a service, the form opens a pre-written **text message** to (815) 830-2569 with everything the customer typed, so leads still reach the business.
+| Piece | Service | Cost |
+|---|---|---|
+| Website hosting | GitHub Pages | free |
+| Domain (e.g. `gkconstruction.com`) | Namecheap | about $10–15 the first year; renewals cost more, check before buying |
+| Business email (e.g. `info@gkconstruction.com`) | Zoho Mail, Forever Free plan | free (up to 5 mailboxes, 5 GB each, web and Zoho Mail app only) |
+| Form submissions to that inbox | Formspree, free plan | free up to a monthly submission cap (check the current limit on formspree.io) |
 
-To receive form submissions by email:
-1. Create a free form at https://formspree.io and copy its endpoint (looks like `https://formspree.io/f/abcdwxyz`).
-2. In `index.html`, find `data-endpoint=""` and paste it in: `data-endpoint="https://formspree.io/f/abcdwxyz"`.
+Prices and plan limits change. Check them on each site when you sign up.
 
-## 5. Before launch: confirm with the client
+### Step 1: Buy the domain (Namecheap)
+1. Search for the name and buy it. A `.com` is best for a US business.
+2. Turn on **auto-renew** and keep the free **domain privacy** on.
+3. Ideally put it in the client's name, or at least their contact email. Whoever controls the domain controls the website and the email.
+4. Turn on two-factor login.
+
+### Step 2: Point the domain at GitHub Pages
+In Namecheap: **Domain List → Manage → Advanced DNS**.
+1. Delete Namecheap's default parking records (the `www` CNAME to `parkingpage.namecheap.com` and the `@` URL redirect).
+2. Add these host records:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `rrjeti.github.io.` |
+
+3. Switch the site to the domain:
+   ```
+   python3 tools/set_domain.py www.yourdomain.com
+   ```
+   This updates the canonical URL, social cards, structured data, sitemap, robots.txt and llms.txt, and writes the `CNAME` file. Then commit and push.
+4. On GitHub, go to **Settings → Pages → Custom domain**, enter `www.yourdomain.com` and save.
+5. Once the DNS check passes, tick **Enforce HTTPS**. The certificate can take up to an hour.
+6. Optional but recommended: verify the domain under your GitHub account's **Settings → Pages**. This stops anyone else from claiming it.
+
+The old `rrjeti.github.io/gk-construction` address redirects to the new domain automatically.
+
+### Step 3: Business email (Zoho Mail)
+1. Go to zoho.com/mail → **Pricing**, choose the **Forever Free** plan and sign up with the new domain.
+   - If the free plan doesn't show up for your region, **Mail Lite** costs about $1 per user per month.
+2. Zoho asks you to verify the domain with a **TXT** record. Add it in Namecheap's Advanced DNS (Host `@`, value as shown by Zoho).
+3. Create the mailbox, e.g. `info@yourdomain.com`.
+4. In Namecheap, set **Mail Settings** to **Custom MX** and add the records Zoho shows:
+   - **MX:** `mx.zoho.com` (priority 10), `mx2.zoho.com` (20), `mx3.zoho.com` (50)
+   - **SPF:** TXT `@` → `v=spf1 include:zohomail.com ~all`
+   - **DKIM:** a TXT record with the selector and key generated in Zoho's admin panel (Email Authentication → DKIM)
+   - **DMARC:** TXT `_dmarc` → `v=DMARC1; p=none; rua=mailto:info@yourdomain.com`
+
+   Copy the exact values from Zoho's setup screen. Accounts on Zoho's EU data center use `zoho.eu` addresses instead of `zoho.com`.
+5. The client logs in at mail.zoho.com or with the **Zoho Mail** phone app.
+   - The free plan has no IMAP or POP, so it won't work in the iPhone Mail or Gmail apps.
+   - Turn on two-factor login.
+
+SPF, DKIM and DMARC are what keep the client's replies to customers out of spam folders. Don't skip them.
+
+### Step 4: Estimate form → inbox (Formspree)
+1. Sign up at formspree.io **with the new business email** and confirm the address.
+2. Click **New form**, name it "Website estimate requests" and send submissions to that email.
+3. Copy the form endpoint. It looks like `https://formspree.io/f/abcdwxyz`.
+4. In `index.html`, find `data-endpoint=""` and paste it in: `data-endpoint="https://formspree.io/f/abcdwxyz"`. Commit and push.
+5. Send a test request from the live site and check that it arrives.
+
+Each submission arrives with the subject "New estimate request from the website". The customer's email is set as Reply-To, so the client can just press Reply. The hidden `_gotcha` field and Formspree's spam filter block most bots.
+
+Until an endpoint is set, the form opens a pre-filled **text message** to (815) 830-2569 instead. That only works on phones.
+
+### Step 5: After launch
+- **Google Search Console:** add the domain (verify with a TXT record in Namecheap) and submit `https://www.yourdomain.com/sitemap.xml`. Do the same in **Bing Webmaster Tools**; Bing also feeds ChatGPT search and Copilot.
+- **Google Business Profile:** create or claim it with exactly the same name, phone numbers and website. For a local contractor this matters more than anything else on this list.
+- **Email on the site:** once `info@` exists, it can be added to the contact section and the structured data.
+
+## 4. Before launch: confirm with the client
 - **"+100 Projects completed"** in the About section is a placeholder. Change the number in `index.html` (`data-count="100"`) to the real figure, or remove the badge.
 - If the business is **licensed / insured**, add it to the hero trust row. It's one of the strongest trust signals for US homeowners.
 - If there's a business **email, street address or opening hours**, add them to the contact section and to the structured data in `<head>`.
@@ -79,7 +147,8 @@ To receive form submissions by email:
 - No frameworks and no external requests: fonts, icons and scripts are all local
 - Hero image preloaded with `fetchpriority="high"`; every other image lazy-loads with responsive `srcset`
 - WebP images, width and height set on every image (no layout shift)
-- Animations use transform and opacity only, and respect "reduce motion" settings
+- Animations use transform and opacity only
+- Lighthouse (Dec 2026, local test): Performance 99 mobile / 100 desktop; Accessibility, Best Practices and SEO 100
 
 ## Editing tips
 - **Colors:** top of `assets/css/styles.css` (`--yellow`, `--ink`, …)

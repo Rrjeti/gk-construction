@@ -55,17 +55,12 @@ Photorealistic photograph, 16:9 wide. Close-up of a tile installer wearing knee 
 Photorealistic photograph, 16:9 wide. A contractor in a black t-shirt and safety glasses stands on a short stepladder applying joint compound with a wide taping knife over a new drywall seam in a bright room under renovation. Some walls are freshly taped and sanded, others still bare drywall; a mud pan, sanding pole and buckets sit on a drop cloth. Soft daylight, clean job site, realistic dust. No text, no logos, no watermarks.
 ```
 
-## 9. Foundation: `service-foundation.png` (16:9 wide)
-```
-Photorealistic photograph, 16:9 wide. Residential foundation work for a home addition behind a classic red-brick Chicago house: freshly poured concrete foundation walls with wooden forms and exposed steel rebar, gravel base and a neat excavation. A worker in a safety-yellow hard hat and black jacket checks the wall with a level. Warm late-afternoon golden light, slightly elevated wide shot, organized and professional job site. No text, no logos, no watermarks.
-```
-
-## 10. CTA helmet: `cta-helmet.png` (4:3 landscape)
+## 9. CTA helmet: `cta-helmet.png` (4:3 landscape)
 ```
 Product photograph, 4:3 landscape. A glossy safety-yellow construction hard hat resting on top of several rolled-up architectural blueprints and one open blueprint sheet. Set against a pure, solid, very dark charcoal-black background (#111111) that fills the whole frame. Dramatic soft studio light from the upper left, a subtle warm rim light on the helmet, gentle reflections. The helmet and blueprints are centered with plenty of empty black space on every side. Clean, premium, minimal. No text, no logos, no watermarks.
 ```
 
-## 11. Team portrait: `team.png` (3:4 portrait)
+## 10. Team portrait: `team.png` (3:4 portrait)
 ```
 Photorealistic studio portrait, 3:4 vertical. A friendly, confident woman in her early 30s, construction project manager, smiling warmly at the camera. She wears a safety-yellow hard hat, a tailored black blazer over a plain white shirt, arms relaxed. Waist-up framing, subject centered with some space above the hard hat. Plain, solid warm light-yellow studio background (#FFE27A) with soft, even lighting and a gentle shadow. Natural skin texture, approachable and trustworthy. No text, no logos, no watermarks.
 ```

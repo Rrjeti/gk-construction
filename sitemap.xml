@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://YOUR-DOMAIN.com/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://YOUR-DOMAIN.com/images/hero.webp</image:loc></image:image>
-    <image:image><image:loc>https://YOUR-DOMAIN.com/images/service-bathroom.webp</image:loc></image:image>
-    <image:image><image:loc>https://YOUR-DOMAIN.com/images/service-roofing.webp</image:loc></image:image>
+    <loc>https://rrjeti.github.io/gk-construction/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/about.webp</image:loc></image:image>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/service-flooring.webp</image:loc></image:image>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/service-bathroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/service-roofing.webp</image:loc></image:image>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/service-painting.webp</image:loc></image:image>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/service-tile.webp</image:loc></image:image>
+    <image:image><image:loc>https://rrjeti.github.io/gk-construction/images/service-drywall.webp</image:loc></image:image>
   </url>
 </urlset>

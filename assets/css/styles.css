@@ -452,7 +452,7 @@ address { font-style: normal; }
 
 /* ---------- Contact ---------- */
 .contact {
-  display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
   padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius-lg);
   background:
     radial-gradient(60% 70% at 0% 0%, rgba(255,255,255,.55), transparent 60%),
@@ -507,8 +507,8 @@ address { font-style: normal; }
 .footer__brand img { width: 150px; margin-bottom: 1rem; }
 .footer__brand p { max-width: 18rem; font-size: .92rem; }
 .footer h3 { color: var(--white); font-size: .95rem; margin-bottom: 1rem; }
-.footer ul { display: grid; gap: .55rem; font-size: .92rem; }
-.footer a { transition: color .2s; }
+.footer ul { display: grid; gap: .3rem; font-size: .92rem; }
+.footer a { transition: color .2s; display: inline-block; padding: .2rem 0; }
 .footer a:hover { color: var(--yellow); }
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.08); font-size: .85rem; }
 .to-top { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; }
@@ -571,7 +571,7 @@ address { font-style: normal; }
   .faq { grid-template-columns: 1fr; }
   .faq__intro { position: static; }
 
-  .contact { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .footer__brand { grid-column: 1 / -1; }
 
